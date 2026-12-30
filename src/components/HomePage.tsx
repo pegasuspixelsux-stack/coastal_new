@@ -341,8 +341,8 @@ export default function CoastalWebHome({
       <div className="bg-white">
         <RecommendedProperties
           properties={highlights.length ? highlights : fallbackProperties.slice(0, 6)}
-          eyebrow="Selección"
-          title="Destacados"
+          eyebrow="Propiedades"
+          title="Selección exclusiva"
           className="py-20 md:py-32"
         />
       </div>
