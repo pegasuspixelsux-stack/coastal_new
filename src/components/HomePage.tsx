@@ -8,6 +8,7 @@ import { fallbackProperties, type HeroSlide, type HomeProperty } from '@/src/lib
 import { whatsappUrl } from '@/src/utils/format';
 import { zones } from '@/src/lib/zones';
 import SiteFooter from '@/src/components/SiteFooter';
+import RecommendedProperties from '@/src/components/RecommendedProperties';
 import {
   ArrowUpRight,
   MapPin,
@@ -138,10 +139,12 @@ const fallbackSlides: HeroSlide[] = [
 export default function CoastalWebHome({
   initialProperties = [],
   initialSlides = [],
+  highlights = [],
 }: {
   /** Active properties loaded on the server; the built-in samples show if there are none. */
   initialProperties?: HomeProperty[];
   initialSlides?: HeroSlide[];
+  highlights?: HomeProperty[];
 }) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [slides] = useState<HeroSlide[]>(initialSlides.length ? initialSlides : fallbackSlides);
@@ -300,7 +303,7 @@ export default function CoastalWebHome({
       </section>
 
       {/* --- INTRO --- */}
-      <section className="pt-28 md:pt-40 pb-12 md:pb-20 px-6 max-w-7xl mx-auto">
+      <section className="bg-[#F5F5F7] py-20 md:py-32 px-[max(1.5rem,calc(50%-38.5rem))]">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-20 items-stretch">
           <div className="flex flex-col justify-between gap-8">
             <div className="space-y-4">
@@ -334,8 +337,18 @@ export default function CoastalWebHome({
         </div>
       </section>
 
+      {/* --- DESTACADOS --- */}
+      <div className="bg-white">
+        <RecommendedProperties
+          properties={highlights.length ? highlights : fallbackProperties.slice(0, 6)}
+          eyebrow="Selección"
+          title="Destacados"
+          className="py-20 md:py-32"
+        />
+      </div>
+
       {/* --- FOCUS AREAS --- */}
-      <section id="areas" className="pt-24 md:pt-32 pb-44 px-6 max-w-7xl mx-auto">
+      <section id="areas" className="bg-[#F5F5F7] py-20 md:py-32 px-[max(1.5rem,calc(50%-38.5rem))]">
         <div className="max-w-xl mb-16">
           <h2 className="text-xs uppercase tracking-widest text-[#515154] font-semibold mb-3">Zonas en las que trabajamos</h2>
           <p className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight">
@@ -418,7 +431,7 @@ export default function CoastalWebHome({
       </section>
 
       {/* --- WHO WE ARE --- */}
-      <section id="vision" className="pb-44 px-6 max-w-7xl mx-auto">
+      <section id="vision" className="bg-white py-20 md:py-32 px-[max(1.5rem,calc(50%-38.5rem))]">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
           <div className="space-y-6">
             <h2 className="text-xs uppercase tracking-widest text-[#515154] font-semibold">Quiénes somos</h2>
@@ -453,7 +466,7 @@ export default function CoastalWebHome({
       </section>
 
       {/* --- SERVICES --- */}
-      <section id="services" className="pb-44 px-6 max-w-7xl mx-auto">
+      <section id="services" className="bg-[#F5F5F7] py-20 md:py-32 px-[max(1.5rem,calc(50%-38.5rem))]">
         <div className="max-w-xl mb-16">
           <h2 className="text-xs uppercase tracking-widest text-[#515154] font-semibold mb-3">Nuestros servicios</h2>
           <p className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight">
@@ -477,7 +490,7 @@ export default function CoastalWebHome({
       </section>
 
       {/* --- TEAM --- */}
-      <section id="team" className="pb-44 px-6 max-w-7xl mx-auto">
+      <section id="team" className="bg-white py-20 md:py-32 px-[max(1.5rem,calc(50%-38.5rem))]">
         <div className="max-w-xl mb-16">
           <h2 className="text-xs uppercase tracking-widest text-[#515154] font-semibold mb-3">Nuestro equipo</h2>
           <p className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight">
@@ -516,7 +529,7 @@ export default function CoastalWebHome({
       </section>
 
       {/* --- CALL TO ACTION & CONTACT FORM --- */}
-      <section id="contact" className="py-44 px-6 bg-[#F2F2F7] border-t border-b border-[#000000]/5">
+      <section id="contact" className="py-20 md:py-32 px-6 bg-[#F5F5F7] border-b border-[#000000]/5">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 
           {/* Left Column: Company Data & Value Prop */}

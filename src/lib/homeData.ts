@@ -28,6 +28,8 @@ export type HomeProperty = {
   href?: string;
 };
 
+const MAX_HIGHLIGHTS = 6;
+
 const place = (p: Property) => [p.location.city, p.location.state].filter(Boolean).join(', ');
 
 function toSlide(p: Property): HeroSlide {
@@ -67,16 +69,26 @@ function toHomeProperty(p: Property): HomeProperty {
  * HTML that reaches the browser (no client-side database request needed).
  * Hero: MAX_FEATURED slides — the featured properties (newest first), then the newest others to fill the gaps.
  */
-export async function loadHomeData(): Promise<{ properties: HomeProperty[]; slides: HeroSlide[] }> {
+export async function loadHomeData(): Promise<{
+  properties: HomeProperty[];
+  slides: HeroSlide[];
+  highlights: HomeProperty[];
+}> {
   try {
     const active = await getActiveProperties();
     const featured = active.filter((p) => p.featured);
     // Always 5 slides: the featured listings first, topped up with the newest others if fewer are featured.
     const others = active.filter((p) => !p.featured);
     const hero = [...featured.slice(0, MAX_FEATURED), ...others].slice(0, MAX_FEATURED);
-    return { properties: active.map(toHomeProperty), slides: hero.map(toSlide) };
+    // "Destacados" scroller: every featured listing first, then the newest others.
+    const highlights = [...featured, ...others].slice(0, MAX_HIGHLIGHTS);
+    return {
+      properties: active.map(toHomeProperty),
+      slides: hero.map(toSlide),
+      highlights: highlights.map(toHomeProperty),
+    };
   } catch {
-    return { properties: [], slides: [] }; // the page falls back to its built-in samples
+    return { properties: [], slides: [], highlights: [] }; // the page falls back to its built-in samples
   }
 }
 
